@@ -125,17 +125,6 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-.test-button {
-  background: #25a8d5;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 18px;
-  font-size: 14px;
-  font-weight: bold;
-  margin-top: 12px;
-}
-
 @media (max-width: 600px) {
   body { padding: 15px; }
   #clock { font-size: 55px; }
@@ -217,23 +206,17 @@ h2 {
   Diagnostyka...
 </div>
 
-<button class="test-button" onclick="testJSONP()">
-  TEST DYNAMICZNEGO JSONP
-</button>
-
-
 <script>
 
 /* =========================
    USTAWIENIA
 ========================= */
 
-var API_URL =
-  "https://ipad-weather-api.m-maroszek.workers.dev/weather";
+var API_URL = "/weather";
 
-var currentScript = null;
 var requestTimer = null;
 var retryTimer = null;
+var activeRequest = null;
 var requestNumber = 0;
 
 
@@ -246,7 +229,6 @@ function pad(n) {
 }
 
 function clock() {
-
   var d = new Date();
 
   document.getElementById("clock").innerHTML =
@@ -270,7 +252,6 @@ setInterval(clock, 1000);
 ========================= */
 
 function weatherName(code) {
-
   if (code === 0) return ["☀️", "Bezchmurnie"];
   if (code === 1) return ["🌤️", "Przeważnie pogodnie"];
   if (code === 2) return ["⛅", "Częściowe zachmurzenie"];
@@ -337,6 +318,9 @@ function displayWeather(data) {
   document.getElementById("cloud").innerHTML =
     c.cloud_cover + "%";
 
+
+  /* PROGNOZA GODZINOWA */
+
   var h = data.hourly;
   var html = "";
   var count = 0;
@@ -383,45 +367,6 @@ function displayWeather(data) {
 
 
 /* =========================
-   CALLBACK GŁÓWNEGO JSONP
-========================= */
-
-function receiveWeather(data) {
-
-  if (!currentScript) return;
-
-  clearRequest();
-
-  try {
-
-    if (data.error) {
-      throw new Error(data.error);
-    }
-
-    displayWeather(data);
-
-    setDiagnostic(
-      "<strong>DIAGNOSTYKA JSONP</strong>" +
-      "<br>TRYB: " +
-      (window.navigator.standalone ? "STANDALONE" : "SAFARI") +
-      "<br>POGODA: POŁĄCZENIE UDANE" +
-      "<br>ŹRÓDŁO: Cloudflare Worker"
-    );
-
-    if (retryTimer) {
-      clearTimeout(retryTimer);
-      retryTimer = null;
-    }
-
-  } catch(e) {
-
-    setStatus("Błąd danych: " + e.message);
-    scheduleRetry();
-  }
-}
-
-
-/* =========================
    CZYSZCZENIE ŻĄDANIA
 ========================= */
 
@@ -432,71 +377,16 @@ function clearRequest() {
     requestTimer = null;
   }
 
-  if (currentScript) {
-
-    currentScript.onload = null;
-    currentScript.onerror = null;
-
-    if (currentScript.parentNode) {
-      currentScript.parentNode.removeChild(currentScript);
-    }
-
-    currentScript = null;
+  if (activeRequest) {
+    activeRequest.onreadystatechange = null;
+    activeRequest.onerror = null;
+    activeRequest = null;
   }
 }
 
 
 /* =========================
-   DYNAMICZNE JSONP
-========================= */
-
-function loadWeather() {
-
-  clearRequest();
-
-  requestNumber++;
-
-  var script = document.createElement("script");
-  currentScript = script;
-
-  script.onerror = function() {
-
-    if (currentScript !== script) return;
-
-    clearRequest();
-
-    setStatus(
-      "BŁĄD DYNAMICZNEGO JSONP. Ponawiam za 30 sekund."
-    );
-
-    scheduleRetry();
-  };
-
-  script.src =
-    API_URL +
-    "?callback=receiveWeather" +
-    "&nocache=" + new Date().getTime() +
-    "_" + requestNumber;
-
-  requestTimer = setTimeout(function() {
-
-    if (currentScript !== script) return;
-
-    clearRequest();
-
-    setStatus("TIMEOUT JSONP. Ponawiam za 30 sekund.");
-
-    scheduleRetry();
-
-  }, 30000);
-
-  document.getElementsByTagName("head")[0]
-    .appendChild(script);
-}
-
-
-/* =========================
-   PONAWIANIE
+   PONAWIANIE POŁĄCZENIA
 ========================= */
 
 function scheduleRetry() {
@@ -506,103 +396,148 @@ function scheduleRetry() {
   }
 
   retryTimer = setTimeout(function() {
+    retryTimer = null;
     loadWeather();
   }, 30000);
 }
 
 
 /* =========================
-   TEST DYNAMICZNEGO JSONP
+   POBIERANIE POGODY
+   Cloudflare Pages - XHR
 ========================= */
 
-function jsonpProbeCallback(data) {
+function loadWeather() {
 
-  var message =
-    "<br><br><strong>TEST DYNAMICZNEGO JSONP:</strong>" +
-    "<br>CALLBACK: WYKONANY";
+  clearRequest();
 
-  if (data && data.current) {
+  requestNumber++;
 
-    message +=
-      "<br>TEMPERATURA: " +
-      data.current.temperature_2m + "°C";
+  var thisRequest = requestNumber;
+  var xhr = new XMLHttpRequest();
 
-  } else {
+  activeRequest = xhr;
 
-    message += "<br>BŁĘDNA ODPOWIEDŹ";
-  }
+  setStatus("Pobieranie danych pogodowych...");
 
-  document.getElementById("diag").innerHTML += message;
-}
-
-
-function testJSONP() {
-
-  var s = document.createElement("script");
-
-  s.onerror = function() {
-
-    document.getElementById("diag").innerHTML +=
-      "<br>TEST DYNAMICZNEGO JSONP: ERROR";
-  };
-
-  s.onload = function() {
-
-    document.getElementById("diag").innerHTML +=
-      "<br>SKRYPT ZAŁADOWANY";
-  };
-
-  s.src =
-    API_URL +
-    "?callback=jsonpProbeCallback" +
-    "&test=" + new Date().getTime();
-
-  document.getElementsByTagName("head")[0]
-    .appendChild(s);
-}
-
-
-/* =========================
-   CALLBACK STATYCZNEGO JSONP
-========================= */
-
-function staticProbeCallback(data) {
-
-  window.staticJSONPResult = "CALLBACK WYKONANY";
-
-  var message =
-    "<br><br><strong>TEST STATYCZNEGO JSONP:</strong>";
-
-  if (data && data.current) {
-
-    message +=
-      "<br>CALLBACK: WYKONANY" +
-      "<br>TEMPERATURA: " +
-      data.current.temperature_2m + "°C";
-
-  } else {
-
-    message += "<br>BŁĘDNA ODPOWIEDŹ";
-  }
-
-  document.getElementById("diag").innerHTML += message;
-}
-
-
-/* =========================
-   DIAGNOSTYKA
-========================= */
-
-function diagnose() {
-
-  setDiagnostic(
-    "<strong>DIAGNOSTYKA</strong>" +
-    "<br>TRYB: " +
-    (window.navigator.standalone ? "STANDALONE" : "SAFARI") +
-    "<br>URL: " + window.location.href +
-    "<br>METODA: JSONP" +
-    "<br>USER AGENT: " + navigator.userAgent
+  xhr.open(
+    "GET",
+    API_URL + "?nocache=" + new Date().getTime(),
+    true
   );
+
+  xhr.onreadystatechange = function() {
+
+    if (xhr.readyState !== 4) return;
+
+    if (thisRequest !== requestNumber) return;
+
+    if (requestTimer) {
+      clearTimeout(requestTimer);
+      requestTimer = null;
+    }
+
+    activeRequest = null;
+
+    if (xhr.status === 200) {
+
+      try {
+
+        var data = JSON.parse(xhr.responseText);
+
+        if (data.error) {
+          throw new Error(data.error);
+        }
+
+        displayWeather(data);
+
+        setDiagnostic(
+          "<strong>DIAGNOSTYKA</strong>" +
+          "<br>TRYB: " +
+          (window.navigator.standalone ? "STANDALONE" : "SAFARI") +
+          "<br>POGODA: POŁĄCZENIE UDANE" +
+          "<br>ŹRÓDŁO: Cloudflare Pages (/weather)" +
+          "<br>METODA: XMLHttpRequest"
+        );
+
+        if (retryTimer) {
+          clearTimeout(retryTimer);
+          retryTimer = null;
+        }
+
+      } catch(e) {
+
+        setStatus("Błąd danych: " + e.message);
+        scheduleRetry();
+      }
+
+    } else {
+
+      setStatus(
+        "Błąd pobierania pogody: HTTP " + xhr.status +
+        ". Ponawiam za 30 sekund."
+      );
+
+      scheduleRetry();
+    }
+  };
+
+
+  /* BŁĄD POŁĄCZENIA */
+
+  xhr.onerror = function() {
+
+    if (thisRequest !== requestNumber) return;
+
+    clearRequest();
+
+    setStatus(
+      "Błąd połączenia z API. Ponawiam za 30 sekund."
+    );
+
+    scheduleRetry();
+  };
+
+
+  /* LIMIT CZASU ODPOWIEDZI */
+
+  requestTimer = setTimeout(function() {
+
+    if (thisRequest !== requestNumber) return;
+
+    requestNumber++;
+
+    clearRequest();
+
+    try {
+      xhr.abort();
+    } catch(e) {}
+
+    setStatus(
+      "Przekroczono czas oczekiwania na API. Ponawiam za 30 sekund."
+    );
+
+    scheduleRetry();
+
+  }, 25000);
+
+
+  /* WYSŁANIE ŻĄDANIA */
+
+  try {
+
+    xhr.send(null);
+
+  } catch(e) {
+
+    clearRequest();
+
+    setStatus(
+      "Nie udało się wysłać żądania: " + e.message
+    );
+
+    scheduleRetry();
+  }
 }
 
 
@@ -610,43 +545,21 @@ function diagnose() {
    URUCHOMIENIE DASHBOARDU
 ========================= */
 
-diagnose();
+setDiagnostic(
+  "<strong>DIAGNOSTYKA</strong>" +
+  "<br>TRYB: " +
+  (window.navigator.standalone ? "STANDALONE" : "SAFARI") +
+  "<br>ŹRÓDŁO: Cloudflare Pages" +
+  "<br>API: /weather"
+);
 
 loadWeather();
+
+/* Automatyczne odświeżanie co 15 minut */
 
 setInterval(function() {
   loadWeather();
 }, 900000);
-
-</script>
-
-
-<!-- =================================
-     TEST STATYCZNEGO JSONP
-================================== -->
-
-<script>
-window.staticJSONPResult = "OCZEKIWANIE";
-</script>
-
-<script
-  type="text/javascript"
-  src="https://ipad-weather-api.m-maroszek.workers.dev/weather?callback=staticProbeCallback&test=20261229-3"
-  onload="
-    if (window.staticJSONPResult === 'OCZEKIWANIE') {
-      window.staticJSONPResult = 'SKRYPT ZAŁADOWANY';
-    }
-  "
-  onerror="
-    window.staticJSONPResult = 'BŁĄD ŁADOWANIA';
-  ">
-</script>
-
-<script>
-
-document.getElementById("diag").innerHTML +=
-  "<br><br><strong>DIAGNOSTYKA STATYCZNEGO JSONP:</strong>" +
-  "<br>WYNIK: " + window.staticJSONPResult;
 
 </script>
 
