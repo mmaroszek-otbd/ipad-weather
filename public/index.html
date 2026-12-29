@@ -33,7 +33,6 @@ body {
 
 .dashboard {
   width: 100%;
-  height: 100%;
   height: calc(100vh - 36px);
   display: -webkit-flex;
   display: flex;
@@ -75,8 +74,8 @@ body {
   display: flex;
   -webkit-flex-direction: row;
   flex-direction: row;
-  -webkit-align-items: center;
-  align-items: center;
+  -webkit-align-items: stretch;
+  align-items: stretch;
   min-height: 0;
   padding-top: 12px;
 }
@@ -95,24 +94,37 @@ body {
   -webkit-justify-content: center;
   justify-content: center;
   text-align: center;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .weather-icon {
-  font-size: 160px;
-  line-height: 1.2;
+  width: 170px;
+  height: 170px;
+  display: block;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.weather-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .temperature {
-  font-size: 90px;
+  font-size: 76px;
   font-weight: bold;
   line-height: 1.1;
-  margin-top: 8px;
+  margin-top: 2px;
+  color: #ffffff;
 }
 
 .description {
   color: #c1cfdb;
-  font-size: 25px;
-  margin-top: 12px;
+  font-size: 23px;
+  margin-top: 8px;
+  line-height: 1.2;
 }
 
 /* PRAWA STRONA - DATA I BABICZKI */
@@ -138,7 +150,7 @@ body {
   font-size: 43px;
   font-weight: bold;
   line-height: 1.25;
-  margin-bottom: 22px;
+  margin-bottom: 60px;
 }
 
 .location {
@@ -165,7 +177,8 @@ body {
   }
 
   .weather-icon {
-    font-size: 100px;
+    width: 110px;
+    height: 110px;
   }
 
   .temperature {
@@ -178,7 +191,7 @@ body {
 
   .date {
     font-size: 25px;
-    margin-bottom: 14px;
+    margin-bottom: 40px;
   }
 
   .location {
@@ -204,7 +217,8 @@ body {
   }
 
   .weather-icon {
-    font-size: 100px;
+    width: 135px;
+    height: 135px;
   }
 
   .temperature {
@@ -217,7 +231,7 @@ body {
 
   .date {
     font-size: 30px;
-    margin-bottom: 12px;
+    margin-bottom: 45px;
   }
 
   .location {
@@ -251,7 +265,6 @@ body {
     <div class="weather-panel">
 
       <div class="weather-icon" id="icon">
-        🌤️
       </div>
 
       <div class="temperature" id="temp">
@@ -320,37 +333,134 @@ clock();
 setInterval(clock, 1000);
 
 
+/* IKONY SVG */
+
+function weatherIcon(code) {
+
+  var sun =
+    '<circle cx="90" cy="90" r="31" fill="#FFD45C"/>' +
+    '<g stroke="#FFD45C" stroke-width="9" stroke-linecap="round">' +
+    '<path d="M90 10V27 M90 153V170 M10 90H27 M153 90H170 ' +
+    'M33 33L45 45 M135 135L147 147 M147 33L135 45 M45 135L33 147"/>' +
+    '</g>';
+
+  var cloud =
+    '<path d="M43 125H133C155 125 165 111 165 94 ' +
+    'C165 76 150 63 132 64C127 42 109 28 88 30 ' +
+    'C66 31 51 47 49 67C29 65 14 79 14 98 ' +
+    'C14 114 26 125 43 125Z" fill="#DCE8F2"/>' +
+    '<path d="M43 125H133" stroke="#FFFFFF" stroke-width="5"/>';
+
+  var rain =
+    '<g stroke="#59C8F5" stroke-width="10" stroke-linecap="round">' +
+    '<path d="M53 143L43 163 M94 143L84 163 M135 143L125 163"/>' +
+    '</g>';
+
+  var snow =
+    '<g stroke="#D8F0FF" stroke-width="6" stroke-linecap="round">' +
+    '<path d="M48 143V165 M38 154H58 M41 147L55 161 M55 147L41 161 ' +
+    'M90 143V165 M80 154H100 M83 147L97 161 M97 147L83 161 ' +
+    'M132 143V165 M122 154H142 M125 147L139 161 M139 147L125 161"/>' +
+    '</g>';
+
+  var fog =
+    '<g stroke="#C1CFDB" stroke-width="8" stroke-linecap="round">' +
+    '<path d="M28 140H150 M18 158H130 M45 176H155"/>' +
+    '</g>';
+
+  var lightning =
+    '<path d="M100 135L78 165L99 165L83 193L133 151L110 151L125 135Z" ' +
+    'fill="#FFD45C"/>';
+
+  var svgStart =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190">';
+
+  var svgEnd = '</svg>';
+
+  var content = '';
+
+  if (code === 0) {
+
+    content = sun;
+
+  } else if (code === 1) {
+
+    content = sun +
+      '<g transform="translate(30,35) scale(0.85)">' +
+      cloud + '</g>';
+
+  } else if (code === 2 || code === 3) {
+
+    content = cloud;
+
+  } else if (code === 45 || code === 48) {
+
+    content = cloud + fog;
+
+  } else if (code >= 51 && code <= 57) {
+
+    content = cloud + rain;
+
+  } else if (code >= 61 && code <= 67) {
+
+    content = cloud + rain;
+
+  } else if (code >= 71 && code <= 77) {
+
+    content = cloud + snow;
+
+  } else if (code >= 80 && code <= 82) {
+
+    content = cloud + rain;
+
+  } else if (code >= 85 && code <= 86) {
+
+    content = cloud + snow;
+
+  } else if (code >= 95) {
+
+    content = cloud + lightning + rain;
+
+  } else {
+
+    content = cloud;
+  }
+
+  return svgStart + content + svgEnd;
+}
+
+
 /* OPIS POGODY */
 
 function weatherName(code) {
 
-  if (code === 0) return ["☀️", "Bezchmurnie"];
-  if (code === 1) return ["🌤️", "Przeważnie pogodnie"];
-  if (code === 2) return ["⛅", "Częściowe zachmurzenie"];
-  if (code === 3) return ["☁️", "Pochmurno"];
+  if (code === 0) return "Bezchmurnie";
+  if (code === 1) return "Przeważnie pogodnie";
+  if (code === 2) return "Częściowe zachmurzenie";
+  if (code === 3) return "Pochmurno";
 
   if (code === 45 || code === 48)
-    return ["🌫️", "Mgła"];
+    return "Mgła";
 
   if (code >= 51 && code <= 57)
-    return ["🌧️", "Mżawka"];
+    return "Mżawka";
 
   if (code >= 61 && code <= 67)
-    return ["🌧️", "Deszcz"];
+    return "Deszcz";
 
   if (code >= 71 && code <= 77)
-    return ["🌨️", "Opady śniegu"];
+    return "Opady śniegu";
 
   if (code >= 80 && code <= 82)
-    return ["🌦️", "Przelotny deszcz"];
+    return "Przelotny deszcz";
 
   if (code >= 85 && code <= 86)
-    return ["🌨️", "Przelotny śnieg"];
+    return "Przelotny śnieg";
 
   if (code >= 95)
-    return ["⛈️", "Burza"];
+    return "Burza";
 
-  return ["🌡️", "Warunki pogodowe"];
+  return "Warunki pogodowe";
 }
 
 
@@ -363,16 +473,15 @@ function displayWeather(data) {
   }
 
   var c = data.current;
-  var w = weatherName(c.weather_code);
 
   document.getElementById("temp").innerHTML =
     Math.round(c.temperature_2m) + "°";
 
   document.getElementById("icon").innerHTML =
-    w[0];
+    weatherIcon(c.weather_code);
 
   document.getElementById("description").innerHTML =
-    w[1];
+    weatherName(c.weather_code);
 }
 
 
