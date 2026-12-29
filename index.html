@@ -120,7 +120,7 @@ h2 {
 #diag {
   color: #9eafbf;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.8;
   margin-top: 15px;
   overflow-wrap: anywhere;
 }
@@ -221,9 +221,12 @@ h2 {
   TEST DYNAMICZNEGO JSONP
 </button>
 
+
 <script>
 
-/* USTAWIENIA */
+/* =========================
+   USTAWIENIA
+========================= */
 
 var API_URL =
   "https://ipad-weather-api.m-maroszek.workers.dev/weather";
@@ -234,13 +237,16 @@ var retryTimer = null;
 var requestNumber = 0;
 
 
-/* ZEGAR */
+/* =========================
+   ZEGAR
+========================= */
 
 function pad(n) {
   return n < 10 ? "0" + n : "" + n;
 }
 
 function clock() {
+
   var d = new Date();
 
   document.getElementById("clock").innerHTML =
@@ -259,7 +265,9 @@ clock();
 setInterval(clock, 1000);
 
 
-/* OPIS POGODY */
+/* =========================
+   OPIS POGODY
+========================= */
 
 function weatherName(code) {
 
@@ -279,7 +287,9 @@ function weatherName(code) {
 }
 
 
-/* DIAGNOSTYKA */
+/* =========================
+   FUNKCJE POMOCNICZE
+========================= */
 
 function setStatus(message) {
   document.getElementById("status").innerHTML = message;
@@ -289,19 +299,10 @@ function setDiagnostic(message) {
   document.getElementById("diag").innerHTML = message;
 }
 
-function diagnose() {
-  setDiagnostic(
-    "<strong>DIAGNOSTYKA</strong>" +
-    "<br>TRYB: " +
-    (window.navigator.standalone ? "STANDALONE" : "SAFARI") +
-    "<br>URL: " + window.location.href +
-    "<br>METODA: JSONP" +
-    "<br>USER AGENT: " + navigator.userAgent
-  );
-}
 
-
-/* WYŚWIETLANIE DANYCH */
+/* =========================
+   RENDEROWANIE POGODY
+========================= */
 
 function displayWeather(data) {
 
@@ -381,7 +382,9 @@ function displayWeather(data) {
 }
 
 
-/* GŁÓWNY CALLBACK JSONP */
+/* =========================
+   CALLBACK GŁÓWNEGO JSONP
+========================= */
 
 function receiveWeather(data) {
 
@@ -390,7 +393,10 @@ function receiveWeather(data) {
   clearRequest();
 
   try {
-    if (data.error) throw new Error(data.error);
+
+    if (data.error) {
+      throw new Error(data.error);
+    }
 
     displayWeather(data);
 
@@ -408,13 +414,16 @@ function receiveWeather(data) {
     }
 
   } catch(e) {
+
     setStatus("Błąd danych: " + e.message);
     scheduleRetry();
   }
 }
 
 
-/* CZYSZCZENIE ŻĄDANIA */
+/* =========================
+   CZYSZCZENIE ŻĄDANIA
+========================= */
 
 function clearRequest() {
 
@@ -424,6 +433,7 @@ function clearRequest() {
   }
 
   if (currentScript) {
+
     currentScript.onload = null;
     currentScript.onerror = null;
 
@@ -436,7 +446,9 @@ function clearRequest() {
 }
 
 
-/* DYNAMICZNE JSONP */
+/* =========================
+   DYNAMICZNE JSONP
+========================= */
 
 function loadWeather() {
 
@@ -453,7 +465,9 @@ function loadWeather() {
 
     clearRequest();
 
-    setStatus("BŁĄD DYNAMICZNEGO JSONP. Ponawiam za 30 sekund.");
+    setStatus(
+      "BŁĄD DYNAMICZNEGO JSONP. Ponawiam za 30 sekund."
+    );
 
     scheduleRetry();
   };
@@ -481,11 +495,15 @@ function loadWeather() {
 }
 
 
-/* PONOWIENIE */
+/* =========================
+   PONAWIANIE
+========================= */
 
 function scheduleRetry() {
 
-  if (retryTimer) clearTimeout(retryTimer);
+  if (retryTimer) {
+    clearTimeout(retryTimer);
+  }
 
   retryTimer = setTimeout(function() {
     loadWeather();
@@ -493,7 +511,9 @@ function scheduleRetry() {
 }
 
 
-/* TEST DYNAMICZNEGO JSONP */
+/* =========================
+   TEST DYNAMICZNEGO JSONP
+========================= */
 
 function jsonpProbeCallback(data) {
 
@@ -502,26 +522,32 @@ function jsonpProbeCallback(data) {
     "<br>CALLBACK: WYKONANY";
 
   if (data && data.current) {
+
     message +=
       "<br>TEMPERATURA: " +
       data.current.temperature_2m + "°C";
+
   } else {
+
     message += "<br>BŁĘDNA ODPOWIEDŹ";
   }
 
   document.getElementById("diag").innerHTML += message;
 }
 
+
 function testJSONP() {
 
   var s = document.createElement("script");
 
   s.onerror = function() {
+
     document.getElementById("diag").innerHTML +=
       "<br>TEST DYNAMICZNEGO JSONP: ERROR";
   };
 
   s.onload = function() {
+
     document.getElementById("diag").innerHTML +=
       "<br>SKRYPT ZAŁADOWANY";
   };
@@ -536,9 +562,13 @@ function testJSONP() {
 }
 
 
-/* TEST STATYCZNEGO JSONP */
+/* =========================
+   CALLBACK STATYCZNEGO JSONP
+========================= */
 
 function staticProbeCallback(data) {
+
+  window.staticJSONPResult = "CALLBACK WYKONANY";
 
   var message =
     "<br><br><strong>TEST STATYCZNEGO JSONP:</strong>";
@@ -559,7 +589,26 @@ function staticProbeCallback(data) {
 }
 
 
-/* URUCHOMIENIE */
+/* =========================
+   DIAGNOSTYKA
+========================= */
+
+function diagnose() {
+
+  setDiagnostic(
+    "<strong>DIAGNOSTYKA</strong>" +
+    "<br>TRYB: " +
+    (window.navigator.standalone ? "STANDALONE" : "SAFARI") +
+    "<br>URL: " + window.location.href +
+    "<br>METODA: JSONP" +
+    "<br>USER AGENT: " + navigator.userAgent
+  );
+}
+
+
+/* =========================
+   URUCHOMIENIE DASHBOARDU
+========================= */
 
 diagnose();
 
@@ -571,15 +620,34 @@ setInterval(function() {
 
 </script>
 
-<!--
-  TEST STATYCZNEGO JSONP.
-  Celowo znajduje się poza skryptem głównym.
-  Callback został już wcześniej zdefiniowany.
--->
+
+<!-- =================================
+     TEST STATYCZNEGO JSONP
+================================== -->
+
+<script>
+window.staticJSONPResult = "OCZEKIWANIE";
+</script>
 
 <script
   type="text/javascript"
-  src="https://ipad-weather-api.m-maroszek.workers.dev/weather?callback=staticProbeCallback&test=20261229-1">
+  src="https://ipad-weather-api.m-maroszek.workers.dev/weather?callback=staticProbeCallback&test=20261229-3"
+  onload="
+    if (window.staticJSONPResult === 'OCZEKIWANIE') {
+      window.staticJSONPResult = 'SKRYPT ZAŁADOWANY';
+    }
+  "
+  onerror="
+    window.staticJSONPResult = 'BŁĄD ŁADOWANIA';
+  ">
+</script>
+
+<script>
+
+document.getElementById("diag").innerHTML +=
+  "<br><br><strong>DIAGNOSTYKA STATYCZNEGO JSONP:</strong>" +
+  "<br>WYNIK: " + window.staticJSONPResult;
+
 </script>
 
 </body>
