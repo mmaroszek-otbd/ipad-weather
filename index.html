@@ -208,19 +208,29 @@ for(var i=0;i<h.time.length;i++) {
     }
   };
 
-xhr.onerror = function() {
+
+xhr.onerror = function(e) {
   document.getElementById("status").innerHTML =
-    "Błąd połączenia. Ponawiam próbę za 10 sekund...";
+    "BŁĄD XHR: readyState=" + xhr.readyState +
+    ", status=" + xhr.status +
+    ", type=" + (e ? e.type : "brak danych") +
+    ". Ponawiam za 30 sekund.";
 
   setTimeout(function() {
     loadWeather();
-  },10000);
+  },30000);
 };
 
-  xhr.ontimeout = function() {
-    document.getElementById("status").innerHTML =
-      "Przekroczono czas oczekiwania na pogodę.";
-  };
+xhr.ontimeout = function() {
+  document.getElementById("status").innerHTML =
+    "TIMEOUT: Serwer nie odpowiedział w ciągu 30 sekund.";
+};
+
+xhr.onabort = function() {
+  document.getElementById("status").innerHTML =
+    "ŻĄDANIE PRZERWANE.";
+};
+
 
   xhr.send(null);
 }
