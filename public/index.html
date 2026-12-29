@@ -28,141 +28,64 @@ html, body {
 }
 
 body {
-  padding: 16px 22px;
+  padding: 18px 24px;
 }
 
-/* GŁÓWNY UKŁAD */
-
 .dashboard {
+  width: 100%;
   height: 100%;
-  height: calc(100vh - 32px);
+  height: calc(100vh - 36px);
   display: -webkit-flex;
   display: flex;
   -webkit-flex-direction: column;
   flex-direction: column;
 }
 
-/* GÓRNA POŁOWA */
+/* GÓRNA POŁOWA - ZEGAR */
 
-.top-section {
+.clock-section {
   height: 50%;
-  min-height: 0;
   width: 100%;
   display: -webkit-flex;
   display: flex;
-  -webkit-flex-direction: row;
-  flex-direction: row;
-  -webkit-align-items: center;
-  align-items: center;
-  border-bottom: 1px solid #344556;
-  padding-bottom: 10px;
-}
-
-/* LEWA STRONA - ZEGAR */
-
-.clock-panel {
-  width: 55%;
-  height: 100%;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
   -webkit-align-items: center;
   align-items: center;
   -webkit-justify-content: center;
   justify-content: center;
-  text-align: center;
+  border-bottom: 1px solid #344556;
+  min-height: 0;
 }
 
 .clock {
-  font-size: 145px;
+  color: #ffffff;
+  font-size: 190px;
   font-weight: bold;
   line-height: 1;
-  letter-spacing: 1px;
-  color: #ffffff;
+  letter-spacing: 3px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.date {
-  color: #b8c8d8;
-  font-size: 21px;
-  margin-top: 15px;
-  text-align: center;
-}
+/* DOLNA POŁOWA */
 
-/* PRAWA STRONA - POGODA */
-
-.weather-panel {
-  width: 45%;
-  height: 100%;
-  display: -webkit-flex;
-  display: flex;
-  -webkit-flex-direction: column;
-  flex-direction: column;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.location {
-  font-size: 27px;
-  font-weight: bold;
-  letter-spacing: 4px;
-  margin-bottom: 12px;
-}
-
-.current-icon {
-  font-size: 76px;
-  line-height: 1.2;
-}
-
-.current-temp {
-  font-size: 76px;
-  font-weight: bold;
-  line-height: 1.1;
-  margin-top: 4px;
-}
-
-.current-description {
-  color: #b8c8d8;
-  font-size: 21px;
-  margin-top: 9px;
-}
-
-/* DOLNA POŁOWA - KAFELKI */
-
-.bottom-section {
+.info-section {
   height: 50%;
-  min-height: 0;
   width: 100%;
-  padding-top: 12px;
-}
-
-.grid {
-  width: 100%;
-  height: 100%;
   display: -webkit-flex;
   display: flex;
   -webkit-flex-direction: row;
   flex-direction: row;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
-  -webkit-align-content: stretch;
-  align-content: stretch;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
+  min-height: 0;
+  padding-top: 12px;
 }
 
-.tile {
-  background: #1b2a39;
-  border-radius: 14px;
+/* LEWA STRONA - POGODA */
 
-  width: 32.5%;
-  height: 48.5%;
-
+.weather-panel {
+  width: 50%;
+  height: 100%;
   display: -webkit-flex;
   display: flex;
   -webkit-flex-direction: column;
@@ -171,32 +94,56 @@ body {
   align-items: center;
   -webkit-justify-content: center;
   justify-content: center;
-
-  min-width: 0;
-  padding: 8px;
   text-align: center;
-  color: #ffffff;
 }
 
-.tile-icon {
-  font-size: 39px;
+.weather-icon {
+  font-size: 105px;
   line-height: 1.2;
-  margin-bottom: 8px;
 }
 
-.tile-label {
-  display: block;
-  color: #ffffff;
-  font-size: 15px;
+.temperature {
+  font-size: 90px;
   font-weight: bold;
-  letter-spacing: 0.4px;
+  line-height: 1.1;
+  margin-top: 8px;
 }
 
-.tile strong {
-  display: block;
+.description {
+  color: #c1cfdb;
+  font-size: 25px;
+  margin-top: 12px;
+}
+
+/* PRAWA STRONA - LOKALIZACJA I DATA */
+
+.location-panel {
+  width: 50%;
+  height: 100%;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  text-align: center;
+  border-left: 1px solid #344556;
+}
+
+.location {
+  font-size: 43px;
+  font-weight: bold;
+  letter-spacing: 5px;
   color: #ffffff;
-  font-size: 29px;
-  margin-top: 9px;
+}
+
+.date {
+  color: #c1cfdb;
+  font-size: 24px;
+  margin-top: 22px;
+  line-height: 1.5;
 }
 
 /* MNIEJSZE EKRANY */
@@ -212,44 +159,29 @@ body {
   }
 
   .clock {
+    font-size: 105px;
+  }
+
+  .weather-icon {
     font-size: 65px;
   }
 
-  .date {
-    font-size: 13px;
+  .temperature {
+    font-size: 58px;
+  }
+
+  .description {
+    font-size: 17px;
   }
 
   .location {
-    font-size: 17px;
+    font-size: 25px;
     letter-spacing: 2px;
   }
 
-  .current-icon {
-    font-size: 42px;
-  }
-
-  .current-temp {
-    font-size: 43px;
-  }
-
-  .current-description {
-    font-size: 14px;
-  }
-
-  .tile {
-    width: 32.5%;
-  }
-
-  .tile-icon {
-    font-size: 25px;
-  }
-
-  .tile-label {
-    font-size: 10px;
-  }
-
-  .tile strong {
-    font-size: 18px;
+  .date {
+    font-size: 16px;
+    margin-top: 14px;
   }
 }
 
@@ -257,44 +189,37 @@ body {
 
 @media (max-height: 650px) and (orientation: landscape) {
 
-  .clock {
-    font-size: 105px;
+  body {
+    padding: 8px 16px;
   }
 
-  .date {
-    font-size: 16px;
-    margin-top: 8px;
+  .dashboard {
+    height: calc(100vh - 16px);
+  }
+
+  .clock {
+    font-size: 125px;
+  }
+
+  .weather-icon {
+    font-size: 65px;
+  }
+
+  .temperature {
+    font-size: 60px;
+  }
+
+  .description {
+    font-size: 18px;
   }
 
   .location {
-    font-size: 20px;
-    margin-bottom: 6px;
+    font-size: 30px;
   }
 
-  .current-icon {
-    font-size: 42px;
-  }
-
-  .current-temp {
-    font-size: 48px;
-  }
-
-  .current-description {
-    font-size: 15px;
-  }
-
-  .tile-icon {
-    font-size: 25px;
-    margin-bottom: 4px;
-  }
-
-  .tile-label {
-    font-size: 11px;
-  }
-
-  .tile strong {
-    font-size: 20px;
-    margin-top: 5px;
+  .date {
+    font-size: 18px;
+    margin-top: 12px;
   }
 }
 </style>
@@ -304,44 +229,12 @@ body {
 
 <div class="dashboard">
 
-  <!-- GÓRNA POŁOWA -->
+  <!-- GÓRNA POŁOWA: GODZINA -->
 
-  <section class="top-section">
+  <section class="clock-section">
 
-    <!-- LEWA: ZEGAR I DATA -->
-
-    <div class="clock-panel">
-
-      <div class="clock" id="clock">
-        --:--
-      </div>
-
-      <div class="date" id="date">
-        Ładowanie daty...
-      </div>
-
-    </div>
-
-    <!-- PRAWA: BABICZKI I POGODA -->
-
-    <div class="weather-panel">
-
-      <div class="location">
-        BABICZKI
-      </div>
-
-      <div class="current-icon" id="icon">
-        🌤️
-      </div>
-
-      <div class="current-temp" id="temp">
-        --°
-      </div>
-
-      <div class="current-description" id="description">
-        Ładowanie pogody...
-      </div>
-
+    <div class="clock" id="clock">
+      --:--
     </div>
 
   </section>
@@ -349,44 +242,37 @@ body {
 
   <!-- DOLNA POŁOWA -->
 
-  <section class="bottom-section">
+  <section class="info-section">
 
-    <div class="grid">
+    <!-- LEWA: AKTUALNA POGODA -->
 
-      <div class="tile">
-        <div class="tile-icon">🌡️</div>
-        <span class="tile-label">ODCZUWALNA</span>
-        <strong id="feels">--</strong>
+    <div class="weather-panel">
+
+      <div class="weather-icon" id="icon">
+        🌤️
       </div>
 
-      <div class="tile">
-        <div class="tile-icon">💧</div>
-        <span class="tile-label">WILGOTNOŚĆ</span>
-        <strong id="humidity">--</strong>
+      <div class="temperature" id="temp">
+        --°
       </div>
 
-      <div class="tile">
-        <div class="tile-icon">💨</div>
-        <span class="tile-label">WIATR</span>
-        <strong id="wind">--</strong>
+      <div class="description" id="description">
+        Ładowanie pogody...
       </div>
 
-      <div class="tile">
-        <div class="tile-icon">🧭</div>
-        <span class="tile-label">CIŚNIENIE</span>
-        <strong id="pressure">--</strong>
+    </div>
+
+
+    <!-- PRAWA: BABICZKI I DATA -->
+
+    <div class="location-panel">
+
+      <div class="location">
+        BABICZKI
       </div>
 
-      <div class="tile">
-        <div class="tile-icon">🌧️</div>
-        <span class="tile-label">OPADY</span>
-        <strong id="rain">--</strong>
-      </div>
-
-      <div class="tile">
-        <div class="tile-icon">☁️</div>
-        <span class="tile-label">ZACHMURZENIE</span>
-        <strong id="cloud">--</strong>
+      <div class="date" id="date">
+        Ładowanie daty...
       </div>
 
     </div>
@@ -485,24 +371,6 @@ function displayWeather(data) {
 
   document.getElementById("description").innerHTML =
     w[1];
-
-  document.getElementById("feels").innerHTML =
-    Math.round(c.apparent_temperature) + "°C";
-
-  document.getElementById("humidity").innerHTML =
-    c.relative_humidity_2m + "%";
-
-  document.getElementById("wind").innerHTML =
-    Math.round(c.wind_speed_10m) + " km/h";
-
-  document.getElementById("pressure").innerHTML =
-    Math.round(c.pressure_msl) + " hPa";
-
-  document.getElementById("rain").innerHTML =
-    c.precipitation + " mm";
-
-  document.getElementById("cloud").innerHTML =
-    c.cloud_cover + "%";
 }
 
 
