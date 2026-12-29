@@ -125,18 +125,8 @@ function weatherName(code) {
 }
 
 function loadWeather() {
-  var url = "https://api.open-meteo.com/v1/forecast" +
-    "?latitude=" + LAT +
-    "&longitude=" + LON +
-    "&current=temperature_2m,relative_humidity_2m," +
-    "apparent_temperature,precipitation,weather_code," +
-    "cloud_cover,pressure_msl,wind_speed_10m" +
-    "&hourly=temperature_2m,precipitation_probability,weather_code" +
-    "&timezone=Europe%2FWarsaw&forecast_days=2";
 
-  var xhr = new XMLHttpRequest();
-// Unikalny parametr zapobiega korzystaniu ze starej odpowiedzi
-url += "&nocache=" + new Date().getTime();
+var url = "https://ipad-weather-api.m-maroszek.workers.dev/weather";
 
 xhr.open("GET",url,true);
 xhr.timeout = 30000;
