@@ -1,6 +1,5 @@
 
 export async function onRequest() {
-
   const api =
     "https://api.open-meteo.com/v1/forecast" +
     "?latitude=51.75" +
@@ -8,11 +7,11 @@ export async function onRequest() {
     "&current=temperature_2m,relative_humidity_2m," +
     "apparent_temperature,precipitation,weather_code," +
     "cloud_cover,pressure_msl,wind_speed_10m" +
-    "&hourly=temperature_2m,precipitation_probability,weather_code" +
-    "&timezone=Europe%2FWarsaw&forecast_days=2";
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min," +
+    "precipitation_probability_max,precipitation_sum,wind_speed_10m_max" +
+    "&timezone=Europe%2FWarsaw&forecast_days=7";
 
   try {
-
     const response = await fetch(api, {
       headers: {
         "Accept": "application/json"
@@ -34,7 +33,6 @@ export async function onRequest() {
     });
 
   } catch (error) {
-
     return new Response(
       JSON.stringify({
         error: String(error.message || error)
@@ -47,6 +45,5 @@ export async function onRequest() {
         }
       }
     );
-
   }
 }
