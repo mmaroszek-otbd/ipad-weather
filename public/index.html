@@ -7,28 +7,31 @@
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Stacja Pogodowa">
+<meta name="apple-mobile-web-app-title" content="Babiczki">
 
-<title>Babiczki</title>
+<title>Babiczki – stacja pogodowa</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   padding: 24px;
   background: #101923;
-  color: #f1f5f9;
+  color: #ffffff;
   font-family: Arial, sans-serif;
 }
 
 #clock {
   font-size: 76px;
   font-weight: bold;
+  color: #ffffff;
 }
 
 #date {
-  color: #9eafbf;
+  color: #b8c8d8;
   font-size: 22px;
 }
 
@@ -37,6 +40,14 @@ body {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  gap: 15px;
+}
+
+.location {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 2px;
 }
 
 .main {
@@ -49,6 +60,7 @@ body {
 .temp {
   font-size: 100px;
   font-weight: bold;
+  color: #ffffff;
 }
 
 .desc {
@@ -56,7 +68,9 @@ body {
   color: #b8c8d8;
 }
 
-.icon { font-size: 75px; }
+.icon {
+  font-size: 75px;
+}
 
 .grid {
   display: flex;
@@ -67,51 +81,96 @@ body {
 .tile {
   background: #1b2a39;
   border-radius: 12px;
-  padding: 18px;
+  padding: 16px 10px;
   flex: 1 1 135px;
+  text-align: center;
+  min-width: 0;
+  color: #ffffff;
 }
 
-.tile span {
-  color: #9eafbf;
-  font-size: 14px;
+.tile-icon {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.tile-label {
+  display: block;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
 }
 
 .tile strong {
   display: block;
+  color: #ffffff;
   font-size: 25px;
   margin-top: 9px;
 }
 
 h2 {
-  font-size: 28px;
-  color: #b8c8d8;
-  margin-top: 30px;
+  font-size: 27px;
+  color: #ffffff;
+  margin-top: 35px;
+  margin-bottom: 18px;
 }
 
-.hours {
+.forecast {
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 9px;
 }
 
-.hour {
+.forecast-day {
   background: #1b2a39;
   border-radius: 10px;
-  padding: 14px 8px;
-  text-align: center;
-  flex: 1;
-  font-size: 16px;
-  min-width: 90px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #ffffff;
 }
 
-.hour strong {
-  display: block;
-  margin-top: 12px;
-  font-size: 20px;
+.forecast-name {
+  width: 105px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.forecast-icon {
+  font-size: 30px;
+  text-align: center;
+  width: 45px;
+}
+
+.forecast-rain {
+  color: #b8c8d8;
+  font-size: 13px;
+  text-align: center;
+  min-width: 65px;
+}
+
+.forecast-temp {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: right;
+  min-width: 105px;
+  color: #ffffff;
+}
+
+.forecast-max {
+  color: #ffffff;
+}
+
+.forecast-min {
+  color: #a9bacb;
+  margin-left: 8px;
 }
 
 #status {
-  color: #9eafbf;
+  color: #b8c8d8;
   font-size: 13px;
   margin-top: 20px;
   overflow-wrap: anywhere;
@@ -121,82 +180,183 @@ h2 {
   color: #9eafbf;
   font-size: 12px;
   line-height: 1.8;
-  margin-top: 15px;
+  margin-top: 12px;
   overflow-wrap: anywhere;
 }
 
 @media (max-width: 600px) {
-  body { padding: 15px; }
-  #clock { font-size: 55px; }
-  .temp { font-size: 75px; }
-  .main { gap: 15px; }
-  .hours .hour:nth-child(n+5) { display: none; }
+
+  body {
+    padding: 15px;
+  }
+
+  #clock {
+    font-size: 55px;
+  }
+
+  #date {
+    font-size: 17px;
+  }
+
+  .location {
+    font-size: 18px;
+  }
+
+  .temp {
+    font-size: 75px;
+  }
+
+  .main {
+    gap: 15px;
+    margin: 25px 0;
+  }
+
+  .icon {
+    font-size: 60px;
+  }
+
+  .desc {
+    font-size: 19px;
+  }
+
+  .tile {
+    flex: 1 1 29%;
+    padding: 13px 5px;
+  }
+
+  .tile-icon {
+    font-size: 29px;
+  }
+
+  .tile-label {
+    font-size: 11px;
+  }
+
+  .tile strong {
+    font-size: 21px;
+  }
+
+  .forecast-day {
+    padding: 11px 9px;
+    gap: 5px;
+  }
+
+  .forecast-name {
+    width: 82px;
+    font-size: 14px;
+  }
+
+  .forecast-icon {
+    width: 34px;
+    font-size: 26px;
+  }
+
+  .forecast-rain {
+    min-width: 48px;
+    font-size: 11px;
+  }
+
+  .forecast-temp {
+    min-width: 91px;
+    font-size: 16px;
+  }
+
+  .forecast-min {
+    margin-left: 4px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAGŁÓWEK -->
+
 <div class="top">
+
   <div>
     <div id="clock">--:--:--</div>
     <div id="date">Ładowanie daty...</div>
   </div>
 
-  <div style="font-size:20px;color:#9eafbf">
+  <div class="location">
     BABICZKI
   </div>
+
 </div>
 
+
+<!-- AKTUALNA POGODA -->
+
 <div class="main">
+
   <div class="icon" id="icon">🌤️</div>
+
   <div>
     <div class="temp" id="temp">--°</div>
     <div class="desc" id="description">
       Ładowanie pogody...
     </div>
   </div>
+
 </div>
+
+
+<!-- PARAMETRY POGODY -->
 
 <div class="grid">
 
   <div class="tile">
-    <span>ODCZUWALNA</span>
+    <div class="tile-icon">🌡️</div>
+    <span class="tile-label">ODCZUWALNA</span>
     <strong id="feels">--</strong>
   </div>
 
   <div class="tile">
-    <span>WILGOTNOŚĆ</span>
+    <div class="tile-icon">💧</div>
+    <span class="tile-label">WILGOTNOŚĆ</span>
     <strong id="humidity">--</strong>
   </div>
 
   <div class="tile">
-    <span>WIATR</span>
+    <div class="tile-icon">💨</div>
+    <span class="tile-label">WIATR</span>
     <strong id="wind">--</strong>
   </div>
 
   <div class="tile">
-    <span>CIŚNIENIE</span>
+    <div class="tile-icon">🧭</div>
+    <span class="tile-label">CIŚNIENIE</span>
     <strong id="pressure">--</strong>
   </div>
 
   <div class="tile">
-    <span>OPADY</span>
+    <div class="tile-icon">🌧️</div>
+    <span class="tile-label">OPADY</span>
     <strong id="rain">--</strong>
   </div>
 
   <div class="tile">
-    <span>ZACHMURZENIE</span>
+    <div class="tile-icon">☁️</div>
+    <span class="tile-label">ZACHMURZENIE</span>
     <strong id="cloud">--</strong>
   </div>
 
 </div>
 
-<h2>PROGNOZA GODZINOWA</h2>
 
-<div id="hours" class="hours">
-  <div class="hour">Ładowanie...</div>
+<!-- PROGNOZA NA 7 DNI -->
+
+<h2>PROGNOZA NA 7 DNI</h2>
+
+<div id="forecast" class="forecast">
+  <div class="forecast-day">
+    Pobieranie prognozy...
+  </div>
 </div>
+
+
+<!-- STATUS I DIAGNOSTYKA -->
 
 <div id="status">
   Oczekiwanie na dane pogodowe...
@@ -205,6 +365,7 @@ h2 {
 <div id="diag">
   Diagnostyka...
 </div>
+
 
 <script>
 
@@ -224,11 +385,8 @@ var requestNumber = 0;
    ZEGAR
 ========================= */
 
-function pad(n) {
-  return n < 10 ? "0" + n : "" + n;
-}
-
 function clock() {
+
   var d = new Date();
 
   document.getElementById("clock").innerHTML =
@@ -244,6 +402,7 @@ function clock() {
 }
 
 clock();
+
 setInterval(clock, 1000);
 
 
@@ -252,53 +411,184 @@ setInterval(clock, 1000);
 ========================= */
 
 function weatherName(code) {
+
   if (code === 0) return ["☀️", "Bezchmurnie"];
+
   if (code === 1) return ["🌤️", "Przeważnie pogodnie"];
+
   if (code === 2) return ["⛅", "Częściowe zachmurzenie"];
+
   if (code === 3) return ["☁️", "Pochmurno"];
-  if (code === 45 || code === 48) return ["🌫️", "Mgła"];
-  if (code >= 51 && code <= 57) return ["🌧️", "Mżawka"];
-  if (code >= 61 && code <= 67) return ["🌧️", "Deszcz"];
-  if (code >= 71 && code <= 77) return ["🌨️", "Opady śniegu"];
-  if (code >= 80 && code <= 82) return ["🌦️", "Przelotny deszcz"];
-  if (code >= 85 && code <= 86) return ["🌨️", "Przelotny śnieg"];
-  if (code >= 95) return ["⛈️", "Burza"];
+
+  if (code === 45 || code === 48)
+    return ["🌫️", "Mgła"];
+
+  if (code >= 51 && code <= 57)
+    return ["🌧️", "Mżawka"];
+
+  if (code >= 61 && code <= 67)
+    return ["🌧️", "Deszcz"];
+
+  if (code >= 71 && code <= 77)
+    return ["🌨️", "Opady śniegu"];
+
+  if (code >= 80 && code <= 82)
+    return ["🌦️", "Przelotny deszcz"];
+
+  if (code >= 85 && code <= 86)
+    return ["🌨️", "Przelotny śnieg"];
+
+  if (code >= 95)
+    return ["⛈️", "Burza"];
 
   return ["🌡️", "Warunki pogodowe"];
 }
 
 
 /* =========================
-   FUNKCJE POMOCNICZE
+   NAZWY DNI TYGODNIA
 ========================= */
 
-function setStatus(message) {
-  document.getElementById("status").innerHTML = message;
-}
+function dayName(dateString, index) {
 
-function setDiagnostic(message) {
-  document.getElementById("diag").innerHTML = message;
+  var d = new Date(dateString + "T12:00:00");
+
+  var names = [
+    "Niedziela",
+    "Poniedziałek",
+    "Wtorek",
+    "Środa",
+    "Czwartek",
+    "Piątek",
+    "Sobota"
+  ];
+
+  if (index === 0) {
+    return "Dzisiaj";
+  }
+
+  if (index === 1) {
+    return "Jutro";
+  }
+
+  return names[d.getDay()];
 }
 
 
 /* =========================
-   RENDEROWANIE POGODY
+   STATUS
+========================= */
+
+function setStatus(message) {
+
+  document.getElementById("status").innerHTML =
+    message;
+}
+
+function setDiagnostic(message) {
+
+  document.getElementById("diag").innerHTML =
+    message;
+}
+
+
+/* =========================
+   PROGNOZA NA 7 DNI
+========================= */
+
+function displayForecast(daily) {
+
+  if (
+    !daily ||
+    !daily.time ||
+    !daily.temperature_2m_max ||
+    !daily.temperature_2m_min ||
+    !daily.weather_code
+  ) {
+    throw new Error("Brak danych prognozy dziennej");
+  }
+
+  var html = "";
+
+  for (var i = 0; i < daily.time.length; i++) {
+
+    var weather = weatherName(
+      daily.weather_code[i]
+    );
+
+    var name = dayName(
+      daily.time[i],
+      i
+    );
+
+    var max = Math.round(
+      daily.temperature_2m_max[i]
+    );
+
+    var min = Math.round(
+      daily.temperature_2m_min[i]
+    );
+
+    var rain = daily.precipitation_probability_max &&
+      daily.precipitation_probability_max[i] !== null
+      ? daily.precipitation_probability_max[i] + "%"
+      : "--";
+
+    html +=
+      '<div class="forecast-day">' +
+
+        '<div class="forecast-name">' +
+          name +
+        '</div>' +
+
+        '<div class="forecast-icon">' +
+          weather[0] +
+        '</div>' +
+
+        '<div class="forecast-rain">' +
+          'Opady<br>' + rain +
+        '</div>' +
+
+        '<div class="forecast-temp">' +
+          '<span class="forecast-max">' +
+            max + '°' +
+          '</span>' +
+
+          '<span class="forecast-min">' +
+            min + '°' +
+          '</span>' +
+        '</div>' +
+
+      '</div>';
+  }
+
+  document.getElementById("forecast").innerHTML =
+    html;
+}
+
+
+/* =========================
+   RENDEROWANIE AKTUALNEJ POGODY
 ========================= */
 
 function displayWeather(data) {
 
-  if (!data.current || !data.hourly) {
+  if (!data.current || !data.daily) {
     throw new Error("Nieprawidłowa odpowiedź API");
   }
 
   var c = data.current;
+
   var w = weatherName(c.weather_code);
 
   document.getElementById("temp").innerHTML =
     Math.round(c.temperature_2m) + "°";
 
-  document.getElementById("icon").innerHTML = w[0];
-  document.getElementById("description").innerHTML = w[1];
+  document.getElementById("icon").innerHTML =
+    w[0];
+
+  document.getElementById("description").innerHTML =
+    w[1];
 
   document.getElementById("feels").innerHTML =
     Math.round(c.apparent_temperature) + "°C";
@@ -318,45 +608,7 @@ function displayWeather(data) {
   document.getElementById("cloud").innerHTML =
     c.cloud_cover + "%";
 
-
-  /* PROGNOZA GODZINOWA */
-
-  var h = data.hourly;
-  var html = "";
-  var count = 0;
-  var now = new Date();
-
-  var currentHour =
-    now.getFullYear() + "-" +
-    pad(now.getMonth() + 1) + "-" +
-    pad(now.getDate()) + "T" +
-    pad(now.getHours()) + ":00";
-
-  for (var i = 0; i < h.time.length; i++) {
-
-    if (h.time[i] >= currentHour && count < 6) {
-
-      var time = h.time[i].substring(11, 16);
-      var hw = weatherName(h.weather_code[i]);
-
-      html +=
-        '<div class="hour">' +
-        time + '<br>' +
-        hw[0] +
-        '<strong>' +
-        Math.round(h.temperature_2m[i]) +
-        '°</strong>' +
-        '<div style="margin-top:8px;color:#9eafbf">' +
-        h.precipitation_probability[i] +
-        '% opadów</div>' +
-        '</div>';
-
-      count++;
-    }
-  }
-
-  document.getElementById("hours").innerHTML =
-    html || "Brak danych godzinowych.";
+  displayForecast(data.daily);
 
   setStatus(
     "Ostatnia aktualizacja: " +
@@ -373,13 +625,18 @@ function displayWeather(data) {
 function clearRequest() {
 
   if (requestTimer) {
+
     clearTimeout(requestTimer);
+
     requestTimer = null;
   }
 
   if (activeRequest) {
+
     activeRequest.onreadystatechange = null;
+
     activeRequest.onerror = null;
+
     activeRequest = null;
   }
 }
@@ -392,19 +649,23 @@ function clearRequest() {
 function scheduleRetry() {
 
   if (retryTimer) {
+
     clearTimeout(retryTimer);
   }
 
   retryTimer = setTimeout(function() {
+
     retryTimer = null;
+
     loadWeather();
+
   }, 30000);
 }
 
 
 /* =========================
    POBIERANIE POGODY
-   Cloudflare Pages - XHR
+   CLOUDFLARE PAGES
 ========================= */
 
 function loadWeather() {
@@ -414,6 +675,7 @@ function loadWeather() {
   requestNumber++;
 
   var thisRequest = requestNumber;
+
   var xhr = new XMLHttpRequest();
 
   activeRequest = xhr;
@@ -426,6 +688,7 @@ function loadWeather() {
     true
   );
 
+
   xhr.onreadystatechange = function() {
 
     if (xhr.readyState !== 4) return;
@@ -433,7 +696,9 @@ function loadWeather() {
     if (thisRequest !== requestNumber) return;
 
     if (requestTimer) {
+
       clearTimeout(requestTimer);
+
       requestTimer = null;
     }
 
@@ -446,6 +711,7 @@ function loadWeather() {
         var data = JSON.parse(xhr.responseText);
 
         if (data.error) {
+
           throw new Error(data.error);
         }
 
@@ -454,27 +720,34 @@ function loadWeather() {
         setDiagnostic(
           "<strong>DIAGNOSTYKA</strong>" +
           "<br>TRYB: " +
-          (window.navigator.standalone ? "STANDALONE" : "SAFARI") +
+          (window.navigator.standalone ?
+          "STANDALONE" : "SAFARI") +
           "<br>POGODA: POŁĄCZENIE UDANE" +
           "<br>ŹRÓDŁO: Cloudflare Pages (/weather)" +
           "<br>METODA: XMLHttpRequest"
         );
 
         if (retryTimer) {
+
           clearTimeout(retryTimer);
+
           retryTimer = null;
         }
 
       } catch(e) {
 
-        setStatus("Błąd danych: " + e.message);
+        setStatus(
+          "Błąd danych: " + e.message
+        );
+
         scheduleRetry();
       }
 
     } else {
 
       setStatus(
-        "Błąd pobierania pogody: HTTP " + xhr.status +
+        "Błąd pobierania pogody: HTTP " +
+        xhr.status +
         ". Ponawiam za 30 sekund."
       );
 
@@ -510,11 +783,14 @@ function loadWeather() {
     clearRequest();
 
     try {
+
       xhr.abort();
+
     } catch(e) {}
 
     setStatus(
-      "Przekroczono czas oczekiwania na API. Ponawiam za 30 sekund."
+      "Przekroczono czas oczekiwania na API. " +
+      "Ponawiam za 30 sekund."
     );
 
     scheduleRetry();
@@ -533,7 +809,8 @@ function loadWeather() {
     clearRequest();
 
     setStatus(
-      "Nie udało się wysłać żądania: " + e.message
+      "Nie udało się wysłać żądania: " +
+      e.message
     );
 
     scheduleRetry();
@@ -548,17 +825,21 @@ function loadWeather() {
 setDiagnostic(
   "<strong>DIAGNOSTYKA</strong>" +
   "<br>TRYB: " +
-  (window.navigator.standalone ? "STANDALONE" : "SAFARI") +
+  (window.navigator.standalone ?
+  "STANDALONE" : "SAFARI") +
   "<br>ŹRÓDŁO: Cloudflare Pages" +
   "<br>API: /weather"
 );
 
 loadWeather();
 
-/* Automatyczne odświeżanie co 15 minut */
+
+/* AUTOMATYCZNE ODŚWIEŻANIE CO 15 MINUT */
 
 setInterval(function() {
+
   loadWeather();
+
 }, 900000);
 
 </script>
