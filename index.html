@@ -126,10 +126,12 @@ function weatherName(code) {
 
 function loadWeather() {
 
-var url = "https://ipad-weather-api.m-maroszek.workers.dev/weather";
+  var url = "https://ipad-weather-api.m-maroszek.workers.dev/weather";
 
-xhr.open("GET",url,true);
-xhr.timeout = 30000;
+  var xhr = new XMLHttpRequest();
+
+  xhr.open("GET",url,true);
+  xhr.timeout = 30000;
 
   xhr.onreadystatechange = function() {
     if(xhr.readyState!==4) return;
