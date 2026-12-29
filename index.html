@@ -235,8 +235,47 @@ xhr.onabort = function() {
   xhr.send(null);
 }
 
-loadWeather();
-setInterval(loadWeather,900000);
+
+function testXHR(url, name, callback) {
+  var x = new XMLHttpRequest();
+  x.open("GET", url, true);
+  x.timeout = 15000;
+
+  x.onload = function() {
+    callback(name + ": HTTP " + x.status);
+  };
+
+  x.onerror = function() {
+    callback(name + ": ERROR, status " + x.status);
+  };
+
+  x.ontimeout = function() {
+    callback(name + ": TIMEOUT");
+  };
+
+  x.send(null);
+}
+
+var results = [];
+
+function showResult(message) {
+  results.push(message);
+  document.getElementById("status").innerHTML =
+    results.join("<br>");
+}
+
+testXHR(
+  "index.html?test=" + new Date().getTime(),
+  "GitHub Pages",
+  showResult
+);
+
+testXHR(
+  "https://api.open-meteo.com/v1/forecast?latitude=51.75&longitude=19.32&current=temperature_2m",
+  "Open-Meteo",
+  showResult
+);
+
 </script>
 </body>
 </html>
