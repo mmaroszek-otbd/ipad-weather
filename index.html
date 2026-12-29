@@ -135,8 +135,11 @@ function loadWeather() {
     "&timezone=Europe%2FWarsaw&forecast_days=2";
 
   var xhr = new XMLHttpRequest();
-  xhr.open("GET",url,true);
-  xhr.timeout = 20000;
+// Unikalny parametr zapobiega korzystaniu ze starej odpowiedzi
+url += "&nocache=" + new Date().getTime();
+
+xhr.open("GET",url,true);
+xhr.timeout = 30000;
 
   xhr.onreadystatechange = function() {
     if(xhr.readyState!==4) return;
@@ -171,11 +174,20 @@ function loadWeather() {
       var h = data.hourly;
       var html = "";
       var count = 0;
-      var now = new Date();
+var now = new Date();
 
-      for(var i=0;i<h.time.length;i++) {
-        var t = new Date(h.time[i]);
-        if(t.getTime() >= now.getTime() - 3600000 && count<6) {
+function pad(n) {
+  return n < 10 ? "0" + n : "" + n;
+}
+
+var currentHour =
+  now.getFullYear() + "-" +
+  pad(now.getMonth()+1) + "-" +
+  pad(now.getDate()) + "T" +
+  pad(now.getHours()) + ":00";
+
+for(var i=0;i<h.time.length;i++) {
+  if(h.time[i] >= currentHour && count<6) {
           var time = h.time[i].substring(11,16);
           html += '<div class="hour">'+time+
             '<strong>'+Math.round(h.temperature_2m[i])+'°</strong>'+
@@ -196,10 +208,14 @@ function loadWeather() {
     }
   };
 
-  xhr.onerror = function() {
-    document.getElementById("status").innerHTML =
-      "Brak połączenia z serwerem pogodowym.";
-  };
+xhr.onerror = function() {
+  document.getElementById("status").innerHTML =
+    "Błąd połączenia. Ponawiam próbę za 10 sekund...";
+
+  setTimeout(function() {
+    loadWeather();
+  },10000);
+};
 
   xhr.ontimeout = function() {
     document.getElementById("status").innerHTML =
