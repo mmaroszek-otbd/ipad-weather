@@ -18,6 +18,7 @@
 
 html, body {
   margin: 0;
+  padding: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -27,122 +28,158 @@ html, body {
 }
 
 body {
-  padding: 18px 24px;
+  padding: 16px 22px;
 }
 
+/* GŁÓWNY UKŁAD */
+
 .dashboard {
-  height: calc(100vh - 36px);
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 14px;
+  height: 100%;
+  height: calc(100vh - 32px);
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
 }
 
 /* GÓRNA POŁOWA */
 
 .top-section {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  align-items: center;
+  height: 50%;
   min-height: 0;
+  width: 100%;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-align-items: center;
+  align-items: center;
   border-bottom: 1px solid #344556;
-  padding-bottom: 12px;
+  padding-bottom: 10px;
 }
 
-/* LEWA KOLUMNA - ZEGAR */
+/* LEWA STRONA - ZEGAR */
 
 .clock-panel {
+  width: 55%;
+  height: 100%;
+  display: -webkit-flex;
   display: flex;
+  -webkit-flex-direction: column;
   flex-direction: column;
+  -webkit-align-items: center;
   align-items: center;
+  -webkit-justify-content: center;
   justify-content: center;
-  min-width: 0;
+  text-align: center;
 }
 
 .clock {
-  font-size: clamp(105px, 19vh, 190px);
+  font-size: 145px;
   font-weight: bold;
-  line-height: 0.95;
-  letter-spacing: 2px;
+  line-height: 1;
+  letter-spacing: 1px;
   color: #ffffff;
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .date {
   color: #b8c8d8;
-  font-size: clamp(16px, 2.5vh, 23px);
+  font-size: 21px;
   margin-top: 15px;
   text-align: center;
 }
 
-/* PRAWA KOLUMNA - POGODA */
+/* PRAWA STRONA - POGODA */
 
 .weather-panel {
+  width: 45%;
+  height: 100%;
+  display: -webkit-flex;
   display: flex;
+  -webkit-flex-direction: column;
   flex-direction: column;
+  -webkit-align-items: center;
   align-items: center;
+  -webkit-justify-content: center;
   justify-content: center;
   text-align: center;
-  min-width: 0;
 }
 
 .location {
-  font-size: clamp(21px, 3vh, 29px);
+  font-size: 27px;
   font-weight: bold;
   letter-spacing: 4px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .current-icon {
-  font-size: clamp(55px, 10vh, 95px);
-  line-height: 1.1;
+  font-size: 76px;
+  line-height: 1.2;
 }
 
 .current-temp {
-  font-size: clamp(55px, 10vh, 95px);
+  font-size: 76px;
   font-weight: bold;
-  line-height: 1.05;
-  margin-top: 5px;
+  line-height: 1.1;
+  margin-top: 4px;
 }
 
 .current-description {
   color: #b8c8d8;
-  font-size: clamp(16px, 2.5vh, 23px);
-  margin-top: 10px;
+  font-size: 21px;
+  margin-top: 9px;
 }
 
 /* DOLNA POŁOWA - KAFELKI */
 
 .bottom-section {
+  height: 50%;
   min-height: 0;
-  display: flex;
-  align-items: stretch;
+  width: 100%;
+  padding-top: 12px;
 }
 
 .grid {
   width: 100%;
   height: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: 12px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-align-content: stretch;
+  align-content: stretch;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
 }
 
 .tile {
   background: #1b2a39;
   border-radius: 14px;
+
+  width: 32.5%;
+  height: 48.5%;
+
+  display: -webkit-flex;
   display: flex;
+  -webkit-flex-direction: column;
   flex-direction: column;
+  -webkit-align-items: center;
   align-items: center;
+  -webkit-justify-content: center;
   justify-content: center;
+
   min-width: 0;
-  min-height: 0;
   padding: 8px;
   text-align: center;
+  color: #ffffff;
 }
 
 .tile-icon {
-  font-size: clamp(30px, 5vh, 48px);
+  font-size: 39px;
   line-height: 1.2;
   margin-bottom: 8px;
 }
@@ -150,7 +187,7 @@ body {
 .tile-label {
   display: block;
   color: #ffffff;
-  font-size: clamp(11px, 1.7vh, 16px);
+  font-size: 15px;
   font-weight: bold;
   letter-spacing: 0.4px;
 }
@@ -158,11 +195,11 @@ body {
 .tile strong {
   display: block;
   color: #ffffff;
-  font-size: clamp(21px, 3.5vh, 34px);
+  font-size: 29px;
   margin-top: 9px;
 }
 
-/* WĄSKIE EKRANY */
+/* MNIEJSZE EKRANY */
 
 @media (max-width: 600px) {
 
@@ -172,30 +209,23 @@ body {
 
   .dashboard {
     height: calc(100vh - 20px);
-    gap: 8px;
-  }
-
-  .top-section {
-    grid-template-columns: 1.1fr 1fr;
   }
 
   .clock {
-    font-size: clamp(65px, 17vw, 110px);
+    font-size: 65px;
   }
 
   .date {
     font-size: 13px;
-    margin-top: 9px;
   }
 
   .location {
     font-size: 17px;
     letter-spacing: 2px;
-    margin-bottom: 10px;
   }
 
   .current-icon {
-    font-size: 43px;
+    font-size: 42px;
   }
 
   .current-temp {
@@ -206,18 +236,12 @@ body {
     font-size: 14px;
   }
 
-  .grid {
-    gap: 7px;
-  }
-
   .tile {
-    padding: 5px;
-    border-radius: 9px;
+    width: 32.5%;
   }
 
   .tile-icon {
-    font-size: 29px;
-    margin-bottom: 5px;
+    font-size: 25px;
   }
 
   .tile-label {
@@ -225,8 +249,7 @@ body {
   }
 
   .tile strong {
-    font-size: 19px;
-    margin-top: 6px;
+    font-size: 18px;
   }
 }
 
@@ -234,35 +257,26 @@ body {
 
 @media (max-height: 650px) and (orientation: landscape) {
 
-  body {
-    padding: 8px 16px;
-  }
-
-  .dashboard {
-    height: calc(100vh - 16px);
-    gap: 7px;
-  }
-
   .clock {
-    font-size: clamp(75px, 17vh, 125px);
+    font-size: 105px;
   }
 
   .date {
-    font-size: 15px;
+    font-size: 16px;
     margin-top: 8px;
   }
 
   .location {
-    font-size: 19px;
-    margin-bottom: 8px;
+    font-size: 20px;
+    margin-bottom: 6px;
   }
 
   .current-icon {
-    font-size: 40px;
+    font-size: 42px;
   }
 
   .current-temp {
-    font-size: 45px;
+    font-size: 48px;
   }
 
   .current-description {
@@ -270,16 +284,16 @@ body {
   }
 
   .tile-icon {
-    font-size: 24px;
+    font-size: 25px;
     margin-bottom: 4px;
   }
 
   .tile-label {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .tile strong {
-    font-size: 19px;
+    font-size: 20px;
     margin-top: 5px;
   }
 }
@@ -294,7 +308,7 @@ body {
 
   <section class="top-section">
 
-    <!-- LEWA: GODZINA I DATA -->
+    <!-- LEWA: ZEGAR I DATA -->
 
     <div class="clock-panel">
 
@@ -308,8 +322,7 @@ body {
 
     </div>
 
-
-    <!-- PRAWA: LOKALIZACJA I POGODA -->
+    <!-- PRAWA: BABICZKI I POGODA -->
 
     <div class="weather-panel">
 
