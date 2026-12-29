@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moja stacja pogodowa</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0; padding:24px;
+  background:#101923; color:#f1f5f9;
+  font-family:Arial,sans-serif;
+}
+#clock { font-size:76px; font-weight:bold; }
+#date { color:#9eafbf; font-size:22px; }
+.top { display:flex; justify-content:space-between;
+       align-items:center; flex-wrap:wrap; }
+.main {
+  display:flex; align-items:center; gap:35px;
+  margin:35px 0;
+}
+.temp { font-size:100px; font-weight:bold; }
+.desc { font-size:24px; color:#b8c8d8; }
+.icon { font-size:75px; }
+.grid {
+  display:flex; flex-wrap:wrap; gap:12px;
+}
+.tile {
+  background:#1b2a39; border-radius:12px;
+  padding:18px; flex:1 1 135px;
+}
+.tile span { color:#9eafbf; font-size:14px; }
+.tile strong { display:block; font-size:25px; margin-top:9px; }
+h2 { font-size:20px; color:#b8c8d8; margin-top:30px; }
+#hours { display:flex; gap:10px; }
+.hour {
+  background:#1b2a39; border-radius:10px;
+  padding:14px 8px; text-align:center;
+  flex:1; font-size:16px;
+}
+.hour strong { display:block; margin-top:12px; font-size:20px; }
+#status { color:#8fa4b8; font-size:13px; margin-top:20px; }
+@media (max-width:600px) {
+  body { padding:15px; }
+  #clock { font-size:55px; }
+  .temp { font-size:75px; }
+  .main { gap:15px; }
+  #hours .hour:nth-child(n+5) { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <div id="clock">--:--:--</div>
+    <div id="date">Ładowanie daty...</div>
+  </div>
+  <div style="font-size:20px;color:#9eafbf">
+    MOJA STACJA POGODOWA
+  </div>
+</div>
+
+<div class="main">
+  <div class="icon" id="icon">🌤️</div>
+  <div>
+    <div class="temp" id="temp">--°</div>
+    <div class="desc" id="description">Ładowanie pogody...</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="tile"><span>ODCZUWALNA</span><strong id="feels">--</strong></div>
+  <div class="tile"><span>WILGOTNOŚĆ</span><strong id="humidity">--</strong></div>
+  <div class="tile"><span>WIATR</span><strong id="wind">--</strong></div>
+  <div class="tile"><span>CIŚNIENIE</span><strong id="pressure">--</strong></div>
+  <div class="tile"><span>OPADY</span><strong id="rain">--</strong></div>
+  <div class="tile"><span>ZACHMURZENIE</span><strong id="cloud">--</strong></div>
+</div>
+
+<h2>PROGNOZA GODZINOWA</h2>
+<div id="hours">
+  <div class="hour">Ładowanie...</div>
+</div>
+
+<div id="status">Oczekiwanie na dane pogodowe...</div>
+
+<script>
+/* ZMIEŃ WSPÓŁRZĘDNE, JEŚLI POTRZEBA */
+var LAT = 51.75;
+var LON = 19.32;
+
+function clock() {
+  var d = new Date();
+  document.getElementById("clock").innerHTML =
+    d.toLocaleTimeString("pl-PL");
+  document.getElementById("date").innerHTML =
+    d.toLocaleDateString("pl-PL", {
+      weekday:"long", day:"numeric", month:"long", year:"numeric"
+    });
+}
+clock();
+setInterval(clock,1000);
+
+function weatherName(code) {
+  if(code===0) return ["☀️","Bezchmurnie"];
+  if(code===1) return ["🌤️","Przeważnie pogodnie"];
+  if(code===2) return ["⛅","Częściowe zachmurzenie"];
+  if(code===3) return ["☁️","Pochmurno"];
+  if(code===45 || code===48) return ["🌫️","Mgła"];
+  if(code>=51 && code<=57) return ["🌦️","Mżawka"];
+  if(code>=61 && code<=67) return ["🌧️","Deszcz"];
+  if(code>=71 && code<=77) return ["❄️","Opady śniegu"];
+  if(code>=80 && code<=82) return ["🌧️","Przelotny deszcz"];
+  if(code>=85 && code<=86) return ["🌨️","Przelotny śnieg"];
+  if(code>=95) return ["⛈️","Burza"];
+  return ["🌡️","Warunki pogodowe"];
+}
+
+function loadWeather() {
+  var url = "https://api.open-meteo.com/v1/forecast" +
+    "?latitude=" + LAT +
+    "&longitude=" + LON +
+    "&current=temperature_2m,relative_humidity_2m," +
+    "apparent_temperature,precipitation,weather_code," +
+    "cloud_cover,pressure_msl,wind_speed_10m" +
+    "&hourly=temperature_2m,precipitation_probability,weather_code" +
+    "&timezone=Europe%2FWarsaw&forecast_days=2";
+
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET",url,true);
+  xhr.timeout = 20000;
+
+  xhr.onreadystatechange = function() {
+    if(xhr.readyState!==4) return;
+    if(xhr.status!==200) {
+      document.getElementById("status").innerHTML =
+        "Błąd pobierania danych. Ponowna próba za 15 minut.";
+      return;
+    }
+
+    try {
+      var data = JSON.parse(xhr.responseText);
+      var c = data.current;
+      var w = weatherName(c.weather_code);
+
+      document.getElementById("temp").innerHTML =
+        Math.round(c.temperature_2m)+"°";
+      document.getElementById("icon").innerHTML = w[0];
+      document.getElementById("description").innerHTML = w[1];
+      document.getElementById("feels").innerHTML =
+        Math.round(c.apparent_temperature)+"°C";
+      document.getElementById("humidity").innerHTML =
+        c.relative_humidity_2m+"%";
+      document.getElementById("wind").innerHTML =
+        Math.round(c.wind_speed_10m)+" km/h";
+      document.getElementById("pressure").innerHTML =
+        Math.round(c.pressure_msl)+" hPa";
+      document.getElementById("rain").innerHTML =
+        c.precipitation+" mm";
+      document.getElementById("cloud").innerHTML =
+        c.cloud_cover+"%";
+
+      var h = data.hourly;
+      var html = "";
+      var count = 0;
+      var now = new Date();
+
+      for(var i=0;i<h.time.length;i++) {
+        var t = new Date(h.time[i]);
+        if(t.getTime() >= now.getTime() - 3600000 && count<6) {
+          var time = h.time[i].substring(11,16);
+          html += '<div class="hour">'+time+
+            '<strong>'+Math.round(h.temperature_2m[i])+'°</strong>'+
+            '<div style="margin-top:8px;color:#9eafbf">'+
+            h.precipitation_probability[i]+'% opadów</div></div>';
+          count++;
+        }
+      }
+
+      document.getElementById("hours").innerHTML = html;
+      document.getElementById("status").innerHTML =
+        "Ostatnia aktualizacja: "+new Date().toLocaleTimeString("pl-PL")+
+        " | Dane: Open-Meteo";
+
+    } catch(e) {
+      document.getElementById("status").innerHTML =
+        "Nie udało się odczytać danych pogodowych.";
+    }
+  };
+
+  xhr.onerror = function() {
+    document.getElementById("status").innerHTML =
+      "Brak połączenia z serwerem pogodowym.";
+  };
+
+  xhr.ontimeout = function() {
+    document.getElementById("status").innerHTML =
+      "Przekroczono czas oczekiwania na pogodę.";
+  };
+
+  xhr.send(null);
+}
+
+loadWeather();
+setInterval(loadWeather,900000);
+</script>
+</body>
+</html>
